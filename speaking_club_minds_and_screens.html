@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Club — Minds & Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: #fafaf8;
+    color: #1a1a1a;
+    line-height: 1.7;
+    padding: 48px 24px 80px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #555;
+    margin-top: 8px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 52px;
+  }
+
+  h2 {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* Reading text */
+  .reading-text {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #2a2a2a;
+  }
+
+  .reading-text p { margin-bottom: 16px; }
+
+  .reading-text strong {
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .stat-block {
+    background: #f0f0ec;
+    border-left: 3px solid #1a1a1a;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+
+  .stat-block span {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  /* Questions */
+  .question-list {
+    list-style: none;
+    counter-reset: q;
+  }
+
+  .question-list li {
+    counter-increment: q;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    align-items: flex-start;
+  }
+
+  .question-list li::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #bbb;
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .q-warm { color: #1a1a1a; }
+
+  /* Debate */
+  .debate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 580px) {
+    .debate-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+  }
+
+  .debate-card {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+  }
+
+  .debate-card h3 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .for h3 { color: #2a6b3c; }
+  .against h3 { color: #8b2a2a; }
+  .for { border-top: 3px solid #2a6b3c; }
+  .against { border-top: 3px solid #8b2a2a; }
+
+  .debate-card ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .debate-card ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #2a2a2a;
+  }
+
+  .debate-card ul li:last-child { border-bottom: none; }
+
+  .debate-card ul li::before {
+    content: '→ ';
+    color: #bbb;
+  }
+
+  /* Dilemma */
+  .dilemma-box {
+    background: #1a1a1a;
+    color: #f5f5f0;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .dilemma-box p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .dilemma-box em {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 17px;
+    display: block;
+    margin-top: 12px;
+    color: #d4d4cc;
+  }
+
+  /* Lexis */
+  .lexis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 580px) {
+    .lexis-grid { grid-template-columns: 1fr; }
+  }
+
+  .lexis-group h3 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .lexis-group ul {
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .lexis-group ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid #ebebeb;
+    color: #2a2a2a;
+  }
+
+  .lexis-group ul li span {
+    color: #888;
+    font-size: 13px;
+    display: block;
+    font-style: italic;
+  }
+
+  .phrase-list {
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .phrase-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #ebebeb;
+    font-style: italic;
+    color: #333;
+  }
+
+  .phrase-list li::before {
+    content: '" ';
+    color: #ccc;
+  }
+
+  /* Final task */
+  .final-task {
+    background: #f0f0ec;
+    padding: 24px 28px;
+    font-size: 15px;
+  }
+
+  .final-task p { margin-bottom: 10px; }
+  .final-task strong { font-weight: 500; }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 11px;
+    color: #bbb;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="label">Speaking Club · B2–C1</div>
+    <h1>Minds &amp; <em>Screens</em></h1>
+    <div class="subtitle">Social media: the cause of the mental health crisis — or the cure?</div>
+    <div class="meta">
+      <span>90 min</span>
+      <span>Discussion · Debate · Dilemma</span>
+      <span>2026</span>
+    </div>
+  </div>
+
+  <!-- Warm-up -->
+  <div class="section">
+    <h2>Warm-up · 10 min</h2>
+    <ul class="question-list">
+      <li class="q-warm">How much time did you spend on your phone yesterday? Do you think it affected your mood?</li>
+      <li class="q-warm">When you feel anxious or low, do you reach for your phone — or put it away? Why?</li>
+      <li class="q-warm">Has social media ever genuinely helped you feel better? Tell us how.</li>
+    </ul>
+  </div>
+
+  <!-- Reading -->
+  <div class="section">
+    <h2>Read &amp; React · 15 min</h2>
+    <div class="reading-text">
+      <p>In 2023, the US Surgeon General issued an <strong>unprecedented public warning</strong>: social media poses a "profound risk" to the mental health of young people. He called for warning labels — similar to those on cigarettes — to be placed on all social media platforms.</p>
+
+      <div class="stat-block">
+        <span>46%</span>
+        of teenagers in the US say social media makes them feel worse about their bodies.
+      </div>
+
+      <p>And yet, the picture is not so simple. Researchers at Oxford studying over 430,000 people found <strong>no consistent link</strong> between social media use and poor mental health across age groups. Some studies show that online communities provide vital support for people with depression, chronic illness, or minority identities — people who might otherwise feel completely isolated.</p>
+
+      <div class="stat-block">
+        <span>70%</span>
+        of LGBTQ+ teens say online spaces are their primary source of social support.
+      </div>
+
+      <p>The debate is not whether social media exists — it does, and it will. The real question is: <strong>who controls the algorithm, and in whose interest?</strong> Instagram's own internal research, leaked in 2021, showed that the platform knew its product was making teenage girls feel worse about themselves — and chose to keep the algorithm unchanged.</p>
+
+      <p>So: is the platform the problem, the user, the parent, the government — or all of them at once?</p>
+    </div>
+
+    <br>
+    <ul class="question-list">
+      <li>Were you surprised by any of the statistics? Which one and why?</li>
+      <li>Do you think social media companies have a moral responsibility for users' mental health?</li>
+      <li>Is it fair to compare social media to cigarettes?</li>
+    </ul>
+  </div>
+
+  <!-- Debate -->
+  <div class="section">
+    <h2>Debate · 25 min</h2>
+    <p style="font-size:14px; color:#555; margin-bottom:20px;">Motion: <em>"Social media does more harm than good to mental health."</em><br>Split into two groups. Use the arguments below as a starting point — then build your own.</p>
+
+    <div class="debate-grid">
+      <div class="debate-card for">
+        <h3>For the motion</h3>
+        <ul>
+          <li>Algorithmic feeds are designed to provoke anxiety and comparison</li>
+          <li>Endless scrolling disrupts sleep and concentration</li>
+          <li>Cyberbullying has no "off switch" — it follows you home</li>
+          <li>Social media creates unrealistic body and lifestyle standards</li>
+          <li>Companies prioritise engagement over user wellbeing</li>
+          <li>Young people lack the tools to critically assess what they see</li>
+        </ul>
+      </div>
+      <div class="debate-card against">
+        <h3>Against the motion</h3>
+        <ul>
+          <li>Online communities reduce isolation for marginalised groups</li>
+          <li>Mental health awareness has grown because of social media</li>
+          <li>People in crisis can access support 24/7</li>
+          <li>Correlation ≠ causation: mental health issues predate social media</li>
+          <li>Social media is a tool — the problem is how we are taught to use it</li>
+          <li>Banning or restricting it doesn't solve the underlying issues</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dilemma -->
+  <div class="section">
+    <h2>Ethical Dilemma · 20 min</h2>
+    <div class="dilemma-box">
+      <p>A major social media company has internal research showing that its recommendation algorithm significantly increases anxiety and depression in users aged 13–17. The research has not been made public. Changing the algorithm would reduce engagement by 30% and cost the company $2 billion annually.</p>
+      <em>What should the company do? What should happen if they don't act?</em>
+    </div>
+
+    <ul class="question-list">
+      <li>Who bears the most responsibility here — the company, the government, or parents?</li>
+      <li>Should this research be legally required to be disclosed? Who should have access to it?</li>
+      <li>Is profit ever a morally acceptable reason to cause harm?</li>
+      <li>If you were the CEO, what would you do — and what would you actually do?</li>
+    </ul>
+  </div>
+
+  <!-- Final task -->
+  <div class="section">
+    <h2>Final Statement · 15 min</h2>
+    <div class="final-task">
+      <p><strong>Your turn to speak.</strong></p>
+      <p>Prepare a 1–2 minute personal statement. Answer this question in your own words:</p>
+      <p><em>"What is the single most important thing that needs to change about social media — and who should change it?"</em></p>
+      <p style="margin-top:14px; font-size:13px; color:#666;">Try to: give a clear position · support it with at least one reason or example · use language from the vocabulary section below.</p>
+    </div>
+  </div>
+
+  <!-- Lexis -->
+  <div class="section">
+    <h2>Useful Language</h2>
+    <div class="lexis-grid">
+      <div class="lexis-group">
+        <h3>Key vocabulary</h3>
+        <ul>
+          <li>mental health epidemic<span>a widespread crisis in psychological wellbeing</span></li>
+          <li>algorithmic feed<span>content selected by an automated system</span></li>
+          <li>social comparison<span>measuring yourself against others</span></li>
+          <li>echo chamber<span>an environment reinforcing one's own views</span></li>
+          <li>digital wellbeing<span>healthy relationship with technology</span></li>
+          <li>moral responsibility<span>ethical obligation to act</span></li>
+          <li>correlation vs causation<span>related vs directly causing</span></li>
+          <li>marginalised groups<span>people excluded from mainstream society</span></li>
+        </ul>
+      </div>
+      <div class="lexis-group">
+        <h3>Discussion phrases</h3>
+        <ul class="phrase-list">
+          <li>I'd argue that the core issue here is…</li>
+          <li>What strikes me most is the fact that…</li>
+          <li>There's a strong case to be made for…</li>
+          <li>That's a fair point, but have you considered…</li>
+          <li>I think we need to draw a distinction between…</li>
+          <li>The evidence seems to suggest that…</li>
+          <li>At the end of the day, the real question is…</li>
+          <li>I'm not entirely convinced by that argument because…</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Speak Tomorrow School</span>
+    <span>Minds &amp; Screens · Speaking Club B2–C1</span>
+  </div>
+
+</div>
+</body>
+</html>
